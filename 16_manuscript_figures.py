@@ -557,7 +557,7 @@ chip(262, 115, 172, 82, '412,029 hourly\nobservations')
 chip(446, 115, 186, 82, '12 stations, urban,\nsuburban, rural')
 chip(644, 115, 180, 82, '6 pollutants,\n5 meteo. variables')
 chip(836, 115, 172, 82, 'KNN imputation,\ntarget excluded')
-chip(1020, 115, 203, 82, '100 engineered\nfeatures', fc=TEAL, tc='white', fs=11.5)
+chip(1020, 115, 203, 82, '100 engineered\nfeatures')
 chip(78, 219, 1145, 64, 'Feature engineering: cyclic encoding, temporal features, pollutant ratios, '
      'lags (1, 3, 6, 12, 24 h),\nrolling stats, EWMA, differences; '
      'target-derived features end at t\u22121 (leakage-guarded)', fc=LIGHT, fs=11)
@@ -624,4 +624,5 @@ for x, w, head, val in [
     chip(x, 1293, w, 60, val, fs=11)
 
 fig.savefig('fig_methodology.pdf', bbox_inches='tight', pad_inches=0.1)
+fig.savefig('fig_methodology.png', dpi=600, bbox_inches='tight', pad_inches=0.1)
 plt.show()
