@@ -184,6 +184,7 @@ pd.DataFrame(nem_rows).to_csv(
 
 prop = []
 for scope, sub in [('all_16', df_nsi),
+                   ('all_12', df_nsi[df_nsi['family'].isin(['GB','DL-seq','Modern'])]),
                    ('all_10', df_nsi[df_nsi['family'].isin(['GB','DL-seq'])]),
                    ('GB_only', df_nsi[df_nsi['family']=='GB'])]:
     for col in ['abs_R2_drop','abs_RMSE_increase','rel_RMSE_increase_pct']:
