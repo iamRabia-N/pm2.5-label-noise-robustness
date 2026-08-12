@@ -1,0 +1,4 @@
+noise_level,BiLSTM-Tabular,CNN1D-Tabular,MLP-Tabular,Transformer-Tabular
+0.0,10.357,12.329,8.55,9.543
+0.1,10.555,12.756,8.623,10.106
+0.3,11.64,13.783,9.563,11.601

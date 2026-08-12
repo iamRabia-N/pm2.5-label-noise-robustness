@@ -1,0 +1,9 @@
+config,noise_level,Stacking_RMSE,Voting_RMSE,delta,stacking_wins
+paper_fixed,0.0,17.298,17.41,-0.112,10/12
+paper_fixed,0.3,17.917,18.146,-0.229,11/12
+tuned_Aotizhongxin,0.0,17.266,17.389,-0.123,11/12
+tuned_Aotizhongxin,0.3,17.768,17.931,-0.163,12/12
+tuned_Dingling,0.0,17.314,17.335,-0.021,9/12
+tuned_Dingling,0.3,18.117,18.23,-0.113,10/12
+tuned_Huairou,0.0,17.335,17.388,-0.054,9/12
+tuned_Huairou,0.3,18.004,18.138,-0.134,10/12

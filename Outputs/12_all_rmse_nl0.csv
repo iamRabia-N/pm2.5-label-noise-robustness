@@ -1,0 +1,5 @@
+config,CatBoost,LightGBM,Stacking,Voting,XGBoost
+paper_fixed,17.645,17.436,17.298,17.41,17.844
+tuned_Aotizhongxin,17.868,17.35,17.266,17.389,17.793
+tuned_Dingling,17.812,17.576,17.314,17.335,18.031
+tuned_Huairou,17.899,17.748,17.335,17.388,17.554

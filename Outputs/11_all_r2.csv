@@ -1,0 +1,7 @@
+noise_level,pipeline,CatBoost,LightGBM,Stacking,Voting,XGBoost
+0.0,fold_internal,0.9501,0.9512,0.9521,0.9512,0.9486
+0.0,full_series,0.9541,0.9553,0.956,0.9554,0.953
+0.1,fold_internal,0.9499,0.9507,0.9518,0.9509,0.9481
+0.1,full_series,0.9538,0.9548,0.9557,0.9549,0.9522
+0.3,fold_internal,0.9465,0.946,0.9486,0.9472,0.9424
+0.3,full_series,0.9504,0.9502,0.9525,0.9512,0.9461

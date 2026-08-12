@@ -1,0 +1,6 @@
+model,train_time_s,batch_latency_s,latency_per_1k_ms,single_sample_ms,model_size_mb,train_mem_delta_mb,test_RMSE,test_R2
+XGBoost,13.308,0.052,6.092,0.934,3.674,4.558,17.038,0.956
+LightGBM,6.903,0.158,18.422,1.101,2.373,2.825,16.732,0.958
+CatBoost,12.881,0.015,1.727,1.419,1.089,64.758,17.326,0.955
+Stacking,130.918,0.213,24.867,5.06,7.142,3.508,16.708,0.958
+Voting,52.301,0.203,23.618,4.66,7.142,0.883,16.844,0.957

@@ -1,0 +1,77 @@
+{
+  "Aotizhongxin": {
+    "XGBoost": {
+      "max_depth": 4,
+      "learning_rate": 0.07238824953298653,
+      "subsample": 0.756955640653389,
+      "colsample_bytree": 0.6099665884000663,
+      "reg_alpha": 1.220833879764511,
+      "reg_lambda": 0.3218404030195047
+    },
+    "LightGBM": {
+      "num_leaves": 112,
+      "max_depth": 4,
+      "learning_rate": 0.04102570290171192,
+      "subsample": 0.803153151418065,
+      "colsample_bytree": 0.8887781922242812,
+      "reg_alpha": 0.0804024001931956,
+      "reg_lambda": 1.9898879008542314
+    },
+    "CatBoost": {
+      "depth": 4,
+      "learning_rate": 0.19833479694839312,
+      "l2_leaf_reg": 9.904746315407957,
+      "bagging_temperature": 0.6986241127193165
+    }
+  },
+  "Dingling": {
+    "XGBoost": {
+      "max_depth": 4,
+      "learning_rate": 0.15242391728466367,
+      "subsample": 0.7035119926400067,
+      "colsample_bytree": 0.8650089137415928,
+      "reg_alpha": 0.017654048052495083,
+      "reg_lambda": 0.12030178871154672
+    },
+    "LightGBM": {
+      "num_leaves": 178,
+      "max_depth": 8,
+      "learning_rate": 0.08341106432362087,
+      "subsample": 0.608233797718321,
+      "colsample_bytree": 0.9879639408647978,
+      "reg_alpha": 2.1368329072358767,
+      "reg_lambda": 0.0070689749506246055
+    },
+    "CatBoost": {
+      "depth": 4,
+      "learning_rate": 0.16227612224435553,
+      "l2_leaf_reg": 9.703672748462024,
+      "bagging_temperature": 0.6779243238325082
+    }
+  },
+  "Huairou": {
+    "XGBoost": {
+      "max_depth": 4,
+      "learning_rate": 0.047221591187584,
+      "subsample": 0.9647666892871749,
+      "colsample_bytree": 0.8758146404482569,
+      "reg_alpha": 0.011724600390038682,
+      "reg_lambda": 0.22054818214067096
+    },
+    "LightGBM": {
+      "num_leaves": 121,
+      "max_depth": 4,
+      "learning_rate": 0.17384858845267387,
+      "subsample": 0.7500704828802731,
+      "colsample_bytree": 0.6033320433625883,
+      "reg_alpha": 0.9884866272617194,
+      "reg_lambda": 0.0013962100266000197
+    },
+    "CatBoost": {
+      "depth": 5,
+      "learning_rate": 0.19864485770391163,
+      "l2_leaf_reg": 2.3381118359779567,
+      "bagging_temperature": 0.7299070863610019
+    }
+  }
+}

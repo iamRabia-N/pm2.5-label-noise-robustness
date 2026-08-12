@@ -1,0 +1,5 @@
+model,train_time
+BiLSTM-Tabular,37.2
+CNN1D-Tabular,16.5
+MLP-Tabular,15.3
+Transformer-Tabular,36.7

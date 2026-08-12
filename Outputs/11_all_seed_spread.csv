@@ -1,0 +1,11 @@
+pipeline,model,RMSE
+fold_internal,CatBoost,0.0175
+fold_internal,LightGBM,0.0201
+fold_internal,Stacking,0.0243
+fold_internal,Voting,0.0205
+fold_internal,XGBoost,0.0295
+full_series,CatBoost,0.039
+full_series,LightGBM,0.0319
+full_series,Stacking,0.0233
+full_series,Voting,0.0077
+full_series,XGBoost,0.0378

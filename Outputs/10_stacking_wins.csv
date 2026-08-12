@@ -1,0 +1,7 @@
+dataset,noise_level,stacking_wins
+beijing_reduced,0.0,12
+beijing_reduced,0.1,12
+beijing_reduced,0.3,12
+seoul,0.0,10
+seoul,0.1,10
+seoul,0.3,10

@@ -1,0 +1,5 @@
+model,R2
+BiLSTM-Tabular,0.0022
+CNN1D-Tabular,0.003
+MLP-Tabular,0.0002
+Transformer-Tabular,0.0007

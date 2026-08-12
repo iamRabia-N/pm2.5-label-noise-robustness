@@ -1,0 +1,5 @@
+model,R2_clean,R2_30pct,NSI_pct
+MLP-Tabular,0.9512,0.9472,0.4227
+BiLSTM-Tabular,0.9308,0.9233,0.8006
+CNN1D-Tabular,0.9283,0.9193,0.9695
+Transformer-Tabular,0.9289,0.9155,1.4401

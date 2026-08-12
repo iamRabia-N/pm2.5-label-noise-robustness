@@ -1,0 +1,11 @@
+dataset,model,R2_clean,R2_30pct,NSI_pct
+beijing_reduced,XGBoost,0.9515,0.9448,0.7101
+beijing_reduced,LightGBM,0.9533,0.9484,0.5154
+beijing_reduced,CatBoost,0.953,0.9495,0.367
+beijing_reduced,Stacking,0.9545,0.9512,0.3491
+beijing_reduced,Voting,0.9537,0.9496,0.4223
+seoul,XGBoost,0.579,0.5727,1.0932
+seoul,LightGBM,0.5839,0.5792,0.8071
+seoul,CatBoost,0.5837,0.581,0.4481
+seoul,Stacking,0.5865,0.5836,0.4903
+seoul,Voting,0.5836,0.58,0.6208

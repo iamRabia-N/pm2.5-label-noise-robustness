@@ -1,0 +1,6 @@
+model,fold_internal,full_series,delta,delta_pct
+CatBoost,17.713,17.0042,0.7088,4.17
+LightGBM,17.5089,16.7741,0.7348,4.38
+Stacking,17.3608,16.6382,0.7226,4.34
+Voting,17.4943,16.7516,0.7427,4.43
+XGBoost,17.9503,17.2014,0.7489,4.35
