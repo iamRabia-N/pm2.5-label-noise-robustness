@@ -1,0 +1,10 @@
+config,RMSE_clean,RMSE_30pct,increase_abs,increase_pct
+full_100_features,17.642,18.551,0.91,5.16
+drop_lag,18.014,18.935,0.92,5.11
+drop_rolling,17.559,18.45,0.891,5.07
+drop_ema,17.642,18.517,0.875,4.96
+drop_diff,17.671,18.569,0.897,5.08
+drop_ratios,17.887,18.779,0.893,4.99
+drop_temporal,17.595,18.518,0.922,5.24
+drop_interactions,17.673,18.583,0.91,5.15
+drop_all_temporal_derivatives,20.197,20.88,0.683,3.38

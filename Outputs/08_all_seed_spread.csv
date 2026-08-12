@@ -1,0 +1,10 @@
+config,RMSE
+drop_all_temporal_derivatives,0.0371
+drop_diff,0.0064
+drop_ema,0.0207
+drop_interactions,0.0137
+drop_lag,0.0359
+drop_ratios,0.0342
+drop_rolling,0.0242
+drop_temporal,0.0231
+full_100_features,0.013

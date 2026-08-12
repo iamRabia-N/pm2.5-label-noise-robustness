@@ -1,0 +1,4 @@
+noise_level,full_100_features,drop_lag,drop_rolling,drop_ema,drop_diff,drop_ratios,drop_temporal,drop_interactions,drop_all_temporal_derivatives
+0.0,17.6417,18.0141,17.5589,17.642,17.6714,17.8867,17.5953,17.6728,20.1972
+0.1,17.7498,18.103,17.6652,17.716,17.7619,17.9811,17.6824,17.7599,20.2562
+0.3,18.5513,18.9346,18.4499,18.5167,18.5689,18.7793,18.5175,18.5827,20.8803

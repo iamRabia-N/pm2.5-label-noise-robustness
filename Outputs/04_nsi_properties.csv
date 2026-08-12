@@ -1,0 +1,13 @@
+scope,measure,spearman_rho,p_value
+all_16,abs_R2_drop,0.9971,0.0
+all_16,abs_RMSE_increase,0.9324,0.0
+all_16,rel_RMSE_increase_pct,0.6765,0.004
+all_12,abs_R2_drop,1.0,0.0
+all_12,abs_RMSE_increase,0.951,0.0
+all_12,rel_RMSE_increase_pct,0.6643,0.0185
+all_10,abs_R2_drop,1.0,0.0
+all_10,abs_RMSE_increase,0.9152,0.0002
+all_10,rel_RMSE_increase_pct,0.5152,0.1276
+GB_only,abs_R2_drop,1.0,0.0
+GB_only,abs_RMSE_increase,1.0,0.0
+GB_only,rel_RMSE_increase_pct,1.0,0.0

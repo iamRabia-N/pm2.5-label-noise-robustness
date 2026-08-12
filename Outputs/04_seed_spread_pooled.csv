@@ -1,0 +1,17 @@
+model,R2
+1D-CNN,0.00178
+BiLSTM,0.00083
+BiLSTM-Tabular,0.00223
+CNN-BiLSTM,0.00102
+CNN1D-Tabular,0.00295
+CatBoost,0.00018
+DLinear,8e-05
+LightGBM,0.00022
+MLP,0.00018
+MLP-Tabular,0.00025
+PatchTST,0.00295
+Stacking,0.00014
+Transformer,0.00277
+Transformer-Tabular,0.00068
+Voting,0.00013
+XGBoost,0.00023

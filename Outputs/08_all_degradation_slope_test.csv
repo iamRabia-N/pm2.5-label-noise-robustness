@@ -1,0 +1,9 @@
+config,mean_deg_pct,full_deg_pct,delta_pp,p_raw,p_holm,significant_05
+drop_lag,5.198,5.237,-0.039,0.7333984375,1.0,False
+drop_rolling,5.168,5.237,-0.069,0.38037109375,1.0,False
+drop_ema,5.055,5.237,-0.182,0.05224609375,0.36572265625,False
+drop_diff,5.158,5.237,-0.079,0.5185546875,1.0,False
+drop_ratios,5.089,5.237,-0.148,0.20361328125,1.0,False
+drop_temporal,5.334,5.237,0.097,0.2333984375,1.0,False
+drop_interactions,5.24,5.237,0.003,0.9697265625,1.0,False
+drop_all_temporal_derivatives,3.464,5.237,-1.772,0.00048828125,0.00390625,True

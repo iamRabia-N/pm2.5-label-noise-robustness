@@ -1,0 +1,4 @@
+config,max_abs_delta,mean_delta,n_pairs
+meta_ols,0.0,0.0,252
+meta_nonneg,0.1483,-0.0004,252
+meta_lasso,0.0293,-0.0,252

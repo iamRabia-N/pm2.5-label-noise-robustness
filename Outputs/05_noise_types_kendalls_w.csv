@@ -1,0 +1,13 @@
+noise_type,noise_level,kendalls_W
+gaussian,0.1,0.8708
+gaussian,0.3,0.9264
+heteroscedastic,0.1,0.8639
+heteroscedastic,0.3,0.9389
+seasonal,0.1,0.8236
+seasonal,0.3,0.9167
+missing_bursts,0.1,0.8014
+missing_bursts,0.3,0.8972
+drift,0.1,0.7111
+drift,0.3,0.5347
+calibration_bias,0.1,0.6111
+calibration_bias,0.3,0.3778

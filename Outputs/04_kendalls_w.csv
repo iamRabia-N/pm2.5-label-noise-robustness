@@ -1,0 +1,14 @@
+scope,noise_level,kendalls_W
+GB_5models,0.0,0.7444
+GB_5models,0.05,0.825
+GB_5models,0.1,0.8708
+GB_5models,0.2,0.8986
+GB_5models,0.3,0.9264
+All_12models,0.0,0.9589
+All_12models,0.05,0.9762
+All_12models,0.1,0.9827
+All_12models,0.2,0.979
+All_12models,0.3,0.981
+All_16models,0.0,0.9579
+All_16models,0.1,0.9743
+All_16models,0.3,0.9754
