@@ -1,0 +1,11 @@
+model,noise_type,R2
+CatBoost,drift,0.07225
+CatBoost,heteroscedastic,0.00077
+LightGBM,drift,0.07238
+LightGBM,heteroscedastic,0.00017
+Stacking,drift,0.06464
+Stacking,heteroscedastic,0.00057
+Voting,drift,0.07211
+Voting,heteroscedastic,0.00042
+XGBoost,drift,0.07184
+XGBoost,heteroscedastic,0.00047

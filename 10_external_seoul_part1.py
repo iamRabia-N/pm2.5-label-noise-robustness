@@ -1,6 +1,8 @@
+import os
+os.environ['PYTHONWARNINGS'] = 'ignore'
 import pandas as pd
 import numpy as np
-import os, time, warnings, gc
+import time, warnings, gc
 from sklearn.model_selection import TimeSeriesSplit
 from sklearn.ensemble import StackingRegressor, VotingRegressor
 from sklearn.linear_model import Ridge
@@ -10,8 +12,11 @@ import xgboost as xgb
 import lightgbm as lgb
 import catboost as cb
 warnings.filterwarnings('ignore')
+assert xgb.__version__ == '3.2.0', f"Wrong software: xgboost {xgb.__version__}, expected 3.2.0"
 
-TIME_BUDGET_HOURS = 10.5
+SCRIPT_START = time.time()
+PART = 1
+TIME_BUDGET_HOURS = 11.5
 SEED = 42
 np.random.seed(SEED)
 N_FOLDS = 3
@@ -19,14 +24,18 @@ NOISE_LEVELS = [0.0, 0.10, 0.30]
 NOISE_SEEDS = [42, 123, 456]
 TARGET_COL = 'PM2.5'
 OUTPUT_DIR = '/kaggle/working/'
-OUTPUT_FILE = '10_external_seoul_part1.csv'
-STATIONS = [101, 102, 103, 104, 105, 106]
+OUTPUT_FILE = f'10_external_seoul_part{PART}.csv'
+STATION_PARTS = {1: [101, 102, 103, 104, 105, 106],
+                 2: [107, 108, 109, 110, 111, 112]}
+STATIONS = STATION_PARTS[PART]
+EVAL_STATIONS = list(range(101, 113))
 POLLUTANTS = ['SO2', 'NO2', 'O3', 'CO', 'PM10', 'PM2.5']
-DATA_PATH = ('/kaggle/input/datasets/bappekim/air-pollution-in-seoul/'
-             'AirPollutionSeoul/Measurement_summary.csv')
+ITEM = {1: 'SO2', 3: 'NO2', 5: 'CO', 6: 'O3', 8: 'PM10', 9: 'PM2.5'}
+ROOT = '/kaggle/input/datasets/bappekim/air-pollution-in-seoul/AirPollutionSeoul/'
+DATA_PATH = ROOT + 'Measurement_summary.csv'
+INFO_PATH = ROOT + 'Original Data/Measurement_info.csv'
 
 def seeds_for(nl):
-    """0% noise runs once — extra seeds would produce identical fits."""
     return [42] if nl == 0.0 else NOISE_SEEDS
 
 def inject_gaussian(y, level, seed):
@@ -45,10 +54,52 @@ df = pd.read_csv(DATA_PATH)
 df = df.rename(columns={'Measurement date': 'datetime', 'Station code': 'station'})
 df['datetime'] = pd.to_datetime(df['datetime'])
 df = df.drop(columns=['Address', 'Latitude', 'Longitude'])
+n_rows_raw = len(df)
+
+info = pd.read_csv(INFO_PATH)
+info = info.rename(columns={'Measurement date': 'datetime', 'Station code': 'station'})
+info['datetime'] = pd.to_datetime(info['datetime'])
+assert set(info['Item code'].unique()) == set(ITEM), "Unexpected item codes"
+status = (info.pivot_table(index=['datetime', 'station'], columns='Item code',
+                           values='Instrument status', aggfunc='max')
+              .rename(columns=ITEM))
+status.columns = [f'{c}_status' for c in status.columns]
+status = status.reset_index()
+v9 = (info[info['Item code'] == 9].groupby(['datetime', 'station'])['Average value']
+      .first().rename('PM2.5_info').reset_index())
+df = df.merge(status, on=['datetime', 'station'], how='left') \
+       .merge(v9, on=['datetime', 'station'], how='left')
+assert len(df) == n_rows_raw, "Merge changed the row count"
+del info; gc.collect()
+
+miss = df['PM2.5_status'].isna().mean()
+both = df['PM2.5_info'].notna().values
+match = np.isclose(df['PM2.5'].values[both], df['PM2.5_info'].values[both]).mean()
+assert miss < 0.001, "Instrument status missing for too many rows"
+assert match > 0.999, "Summary values do not match the info file"
+
+ev = df['station'].isin(EVAL_STATIONS)
+cnt = []
 for c in POLLUTANTS:
-    df.loc[df[c] < 0, c] = np.nan
+    neg = df[c] < 0
+    flag = df[f'{c}_status'].isna() | (df[f'{c}_status'] != 0)
+    bad = neg | flag
+    cnt.append({'pollutant': c,
+                'negative_all25': int(neg.sum()),
+                'status_not_normal_all25': int(flag.sum()),
+                'removed_all25': int(bad.sum()),
+                'negative_eval12': int((neg & ev).sum()),
+                'status_not_normal_eval12': int((flag & ev).sum()),
+                'removed_eval12': int((bad & ev).sum())})
+    df.loc[bad, c] = np.nan
+df_cnt = pd.DataFrame(cnt)
+df_cnt.to_csv(os.path.join(OUTPUT_DIR, f'10_seoul_clean_counts_part{PART}.csv'), index=False)
+df = df.drop(columns=[f'{c}_status' for c in POLLUTANTS] + ['PM2.5_info'])
+
 df = df.dropna(subset=['PM2.5']).copy()
 df = df.sort_values(['station', 'datetime']).reset_index(drop=True)
+assert df[df['station'].isin(EVAL_STATIONS)]['PM2.5'].max() <= 300, \
+    "Fault readings remain in PM2.5"
 
 df['hour'] = df['datetime'].dt.hour; df['month'] = df['datetime'].dt.month
 df['day_of_week'] = df['datetime'].dt.dayofweek
@@ -57,10 +108,11 @@ df['hour_sin'] = np.sin(2*np.pi*df['hour']/24); df['hour_cos'] = np.cos(2*np.pi*
 df['month_sin'] = np.sin(2*np.pi*df['month']/12); df['month_cos'] = np.cos(2*np.pi*df['month']/12)
 df['season'] = df['month'].map({12:0,1:0,2:0,3:1,4:1,5:1,6:2,7:2,8:2,9:3,10:3,11:3})
 eps = 1e-8
+GAS_FLOOR = 0.001
 df['PM_ratio'] = df.groupby('station')['PM2.5'].shift(1) / \
                  (df.groupby('station')['PM10'].shift(1) + eps)
-df['NO2_O3_ratio'] = df['NO2']/(df['O3']+eps)
-df['CO_NO2_ratio'] = df['CO']/(df['NO2']+eps)
+df['NO2_O3_ratio'] = df['NO2']/np.maximum(df['O3'], GAS_FLOOR)
+df['CO_NO2_ratio'] = df['CO']/np.maximum(df['NO2'], GAS_FLOOR)
 for feat in ['PM2.5','PM10','NO2','CO','O3','SO2']:
     for lag in [1,3,6,12,24]:
         df[f'{feat}_lag{lag}'] = df.groupby('station')[feat].shift(lag)
@@ -110,6 +162,10 @@ _r2 = _chk['PM_ratio'] * (_chk['PM10'] + eps)
 assert not np.allclose(_chk['PM2.5'], _r1), "LEAK: lag1+diff1 reconstructs target!"
 assert not np.allclose(_chk['PM2.5'], _r2), "LEAK: PM_ratio*PM10 reconstructs target!"
 
+rows_st = (df_final[df_final['station'].isin(EVAL_STATIONS)].groupby('station')['PM2.5']
+           .agg(rows='count', mean='mean', max='max').round(1))
+rows_st.to_csv(os.path.join(OUTPUT_DIR, f'10_seoul_clean_station_rows_part{PART}.csv'))
+
 def get_xy(station):
     s = df_final[df_final['station']==station].sort_values('datetime').reset_index(drop=True)
     return s[FEATURE_COLS].values, s[TARGET_COL].values
@@ -133,16 +189,28 @@ MODEL_BUILDERS = {'XGBoost':build_xgb,'LightGBM':build_lgb,'CatBoost':build_cb,
                   'Stacking':build_stacking,'Voting':build_voting}
 
 output_path = os.path.join(OUTPUT_DIR, OUTPUT_FILE)
-RESULTS, done_keys = [], set()
-if os.path.exists(output_path):
-    prev = pd.read_csv(output_path)
-    RESULTS = prev.to_dict('records')
-    done_keys = set(zip(prev['station'], prev['model'], prev['noise_level'],
-                        prev['noise_seed'], prev['fold']))
+cands = [output_path] if os.path.exists(output_path) else []
+for dirname, _, filenames in os.walk('/kaggle/input'):
+    for f in filenames:
+        if f == OUTPUT_FILE:
+            cands.append(os.path.join(dirname, f))
+RESULTS, done_keys, best = [], set(), None
+for p in cands:
+    try:
+        d = pd.read_csv(p)
+    except Exception:
+        continue
+    if best is None or len(d) > len(best):
+        best, best_path = d, p
+if best is not None and len(best) > 0:
+    RESULTS = best.to_dict('records')
+    done_keys = set(zip(best['station'], best['model'], best['noise_level'],
+                        best['noise_seed'], best['fold']))
+    pd.DataFrame(RESULTS).to_csv(output_path, index=False)
 
 total = (len(STATIONS) * len(MODEL_BUILDERS) * N_FOLDS
          * sum(len(seeds_for(nl)) for nl in NOISE_LEVELS))
-start = time.time(); done = len(RESULTS); stop_flag = False
+done = len(RESULTS); stop_flag = False
 
 for station in STATIONS:
     if stop_flag: break
@@ -152,9 +220,11 @@ for station in STATIONS:
     for model_name, builder in MODEL_BUILDERS.items():
         if stop_flag: break
         for nl in NOISE_LEVELS:
+            if stop_flag: break
             for noise_seed in seeds_for(nl):
+                if stop_flag: break
                 for fold, (tr_i, te_i) in enumerate(fold_splits):
-                    if (time.time() - start)/3600 > TIME_BUDGET_HOURS:
+                    if (time.time() - SCRIPT_START)/3600 > TIME_BUDGET_HOURS:
                         stop_flag = True
                         break
                     key = (station, model_name, nl, noise_seed, fold)
@@ -173,9 +243,8 @@ for station in STATIONS:
                         'station':station,'fold':fold,'cv_type':'temporal',
                         'RMSE':met['RMSE'],'MAE':met['MAE'],
                         'R2':met['R2'],'MAPE':met['MAPE'],'train_time':tt})
+                    done_keys.add(key)
                     done += 1; del m; gc.collect()
-                if stop_flag: break
-            if stop_flag: break
-        pd.DataFrame(RESULTS).to_csv(output_path, index=False)
+                    pd.DataFrame(RESULTS).to_csv(output_path, index=False)
 
 pd.DataFrame(RESULTS).to_csv(output_path, index=False)

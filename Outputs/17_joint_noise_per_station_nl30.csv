@@ -1,0 +1,13 @@
+station,XGBoost,LightGBM,CatBoost,Stacking,Voting,best_model
+Aotizhongxin,21.499,20.806,20.711,20.289,20.59,Stacking
+Changping,19.762,19.149,18.78,18.673,18.855,Stacking
+Dingling,18.203,17.517,17.405,17.054,17.313,Stacking
+Dongsi,23.612,23.055,22.787,22.561,22.705,Stacking
+Guanyuan,20.15,19.591,19.517,19.169,19.325,Stacking
+Gucheng,24.212,23.411,23.249,22.85,23.221,Stacking
+Huairou,17.993,17.586,17.34,17.034,17.277,Stacking
+Nongzhanguan,20.955,20.418,20.229,19.745,20.103,Stacking
+Shunyi,21.615,21.215,20.877,20.532,20.813,Stacking
+Tiantan,20.746,20.343,20.279,19.943,20.043,Stacking
+Wanliu,20.566,20.129,19.72,19.94,19.701,Voting
+Wanshouxigong,23.513,23.034,23.193,22.694,22.841,Stacking

@@ -1,0 +1,4 @@
+model,RMSE_clean_new,RMSE_clean_august,R2_clean_new,R2_clean_august
+BiLSTM,26.0824,26.1065,0.8928,0.8923
+MLP-Tabular,17.4,17.6078,0.9524,0.9512
+DLinear,24.6822,24.5844,0.9034,0.9042

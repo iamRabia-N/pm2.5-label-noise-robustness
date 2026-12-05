@@ -1,0 +1,7 @@
+model,noise_type,R2
+BiLSTM,drift,0.06325
+BiLSTM,heteroscedastic,0.00142
+DLinear,drift,0.05316
+DLinear,heteroscedastic,0.00103
+MLP-Tabular,drift,0.05717
+MLP-Tabular,heteroscedastic,0.00076

@@ -1,0 +1,9 @@
+model,R2
+XGBoost,0.00163
+LightGBM,0.00077
+CatBoost,0.00066
+Stacking,0.00029
+Voting,0.00076
+MLP-Tabular,0.00096
+DLinear,0.00055
+BiLSTM,0.00553

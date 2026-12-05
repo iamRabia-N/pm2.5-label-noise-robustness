@@ -1,0 +1,6 @@
+model,R2
+CatBoost,8e-05
+LightGBM,6e-05
+Stacking,0.00015
+Voting,9e-05
+XGBoost,0.00016

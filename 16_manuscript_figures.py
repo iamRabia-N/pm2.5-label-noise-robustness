@@ -98,15 +98,15 @@ LINESTYLES = {
 FAMILIES = {
     'Classical ML': ['XGBoost', 'LightGBM', 'CatBoost'],
     'Deep Learning': ['MLP', '1D-CNN', 'BiLSTM', 'Transformer',
-                      'PatchTST', 'DLinear'],
-    'Hybrid': ['Stacking', 'Voting', 'CNN-BiLSTM']
+                      'CNN-BiLSTM', 'PatchTST', 'DLinear'],
+    'Hybrid': ['Stacking', 'Voting']
 }
 FAMILY_COLORS = {'Classical ML': '#0072B2', 'Deep Learning': '#D55E00',
                  'Hybrid': '#333333'}
 MODEL_ORDER = ['XGBoost', 'LightGBM', 'CatBoost',
-               'Stacking', 'Voting', 'CNN-BiLSTM',
+               'Stacking', 'Voting',
                'MLP', '1D-CNN', 'BiLSTM', 'Transformer',
-               'PatchTST', 'DLinear']
+               'CNN-BiLSTM', 'PatchTST', 'DLinear']
 
 def savefig(fig, name):
     for fmt in ['pdf', 'png']:
@@ -310,10 +310,10 @@ sns.heatmap(piv, annot=True, fmt='.4f', cmap='RdYlGn', linewidths=0.8,
 
 ax.grid(False)
 ax.axhline(y=3, color='white', linewidth=3)
-ax.axhline(y=6, color='white', linewidth=3)
+ax.axhline(y=5, color='white', linewidth=3)
 
 ncol = len(piv.columns)
-for fam, (start, end) in [('ML', (0, 3)), ('Hybrid', (3, 6)), ('DL', (6, 12))]:
+for fam, (start, end) in [('ML', (0, 3)), ('Hybrid', (3, 5)), ('DL', (5, 12))]:
     x0 = ncol + 0.12
     ax.plot([x0, x0 + 0.15, x0 + 0.15, x0],
             [start + 0.15, start + 0.15, end - 0.15, end - 0.15],
@@ -568,7 +568,7 @@ box(60, 400, 1180, 190, PALE, TEAL, 2, 6)
 box(78, 420, 290, 88, 'white', TEAL)
 ax.text(223, 451, r'$\tilde{y} = \max(\,y + e,\ 0\,)$', ha='center', va='center',
         fontsize=14, color=TEAL)
-ax.text(223, 486, r'$e \sim \mathcal{N}(0,\ \alpha \cdot \sigma_y)$', ha='center',
+ax.text(223, 486, r'$e \sim \mathcal{N}(0,\ (\alpha\,\sigma_y)^2)$', ha='center',
         va='center', fontsize=11.5, color='#4B5563')
 chip(388, 420, 92, 88, '0%\nclean', fc='#F3F4F6', ec='#9CA3AF', tc='#374151', r=18)
 chip(490, 420, 92, 88, '5%\nlow', fc='#FCE8CC', ec='#E07A1F', tc='#7C3F0D', r=18)
@@ -593,17 +593,16 @@ chip(78, 935, 360, 56, 'Fixed configurations;\ntuning sensitivity checked', fc=L
 chip(459, 720, 520, 44, 'Deep Learning', fc=TEAL, tc='white', fs=12, bold=True)
 ax.text(719, 788, '12 stations, 3 seeds, 24-step temporal sequences', ha='center',
         va='center', fontsize=11, color=GREY, fontstyle='italic')
-for x, m in [(462, 'MLP'), (634, '1D-CNN'), (806, 'BiLSTM')]:
-    chip(x, 810, 165, 52, m, fs=11.5)
-for x, m in [(462, 'Transformer'), (634, 'PatchTST'), (806, 'DLinear')]:
+for x, m in [(462, 'MLP'), (591, '1D-CNN'), (720, 'BiLSTM'), (849, 'Transformer')]:
+    chip(x, 810, 123, 52, m, fs=11.5)
+for x, m in [(462, 'CNN-BiLSTM'), (634, 'PatchTST'), (806, 'DLinear')]:
     chip(x, 870, 165, 52, m, fs=11.5)
 chip(462, 935, 517, 56, 'AdamW + cosine warm restarts,\nHuber loss, early stopping', fc=LIGHT, fs=11)
 chip(996, 720, 227, 44, 'Hybrid Ensembles', fc=TEAL, tc='white', fs=12, bold=True)
 ax.text(1109, 788, '12 stations, 3 seeds', ha='center', va='center',
         fontsize=11, color=GREY, fontstyle='italic')
-chip(996, 810, 108, 52, 'Stacking', fs=11.5)
-chip(1112, 810, 111, 52, 'Voting', fs=11.5)
-chip(996, 870, 227, 52, 'CNN-BiLSTM', fs=11.5)
+chip(996, 810, 108, 112, 'Stacking', fs=11.5)
+chip(1112, 810, 111, 112, 'Voting', fs=11.5)
 chip(996, 935, 227, 56, 'Ridge meta-learner,\ninternal 3-fold CV', fc=LIGHT, fs=11)
 chip(78, 1007, 1145, 46, '3-Fold Blocked Time-Series Cross-Validation: expanding window, '
      'chronological order, no temporal leakage', fc=TEAL, tc='white', fs=12, bold=True)

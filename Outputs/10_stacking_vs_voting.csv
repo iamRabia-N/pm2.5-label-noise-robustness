@@ -1,0 +1,7 @@
+dataset,noise_level,model_1,model_2,mean_RMSE_1,mean_RMSE_2,p_raw,cliffs_delta,cliffs_magnitude,rank_biserial,p_holm,significant_holm,delta,stacking_wins
+seoul,0.0,Stacking,Voting,4.8158,4.9522,0.00927734375,-0.125,negligible,-0.8205,0.037109,True,-0.1364,10/12
+seoul,0.1,Stacking,Voting,4.8283,4.981,0.0048828125,-0.1667,small,-0.8718,0.024414,True,-0.1527,10/12
+seoul,0.3,Stacking,Voting,4.938,5.1307,0.00146484375,-0.1806,small,-0.9487,0.007324,True,-0.1927,11/12
+beijing_reduced,0.0,Stacking,Voting,16.8939,17.0328,0.00048828125,-0.0972,negligible,-1.0,0.004883,True,-0.1389,12/12
+beijing_reduced,0.1,Stacking,Voting,16.9687,17.1163,0.00048828125,-0.0972,negligible,-1.0,0.004883,True,-0.1476,12/12
+beijing_reduced,0.3,Stacking,Voting,17.5316,17.7972,0.00048828125,-0.125,negligible,-1.0,0.004883,True,-0.2656,12/12

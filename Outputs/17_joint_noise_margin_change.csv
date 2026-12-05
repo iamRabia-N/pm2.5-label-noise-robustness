@@ -1,0 +1,3 @@
+noise_level,margin_joint,margin_label_only,margin_change,rank_biserial,p_wilcoxon,stations_margin_smaller
+0.1,-0.1213,-0.1279,0.0066,0.2564,0.4697265625,7/12
+0.3,-0.1919,-0.2328,0.0409,0.4615,0.17626953125,9/12
